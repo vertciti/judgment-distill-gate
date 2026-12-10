@@ -1,0 +1,12 @@
+== judgment-distill-gate demo (synthetic card) ==
+created dealdesk-screening-example v1.0.0 status=draft source=demo-synthetic-screening-001
+invoke before sign-off refused: card dealdesk-screening-example is draft: only an active, signed-off card may be invoked (K3)
+activate before sign-off refused: card dealdesk-screening-example cannot activate from draft: human sign-off comes first (K3)
+signed off by Jiahui Miao; status=active
+heuristic alone refused: outward action send-screening-summary refused: heuristic rule(s) R3 cannot trigger it alone (K6)
+invoked rules R2, R3 -> flag: low yield, reviewer decides; note: photos look staged
+outward send-screening-summary: pending_send_gate (gate=send_gate, executed=False, card holds sending rights=False)
+cards in use: [{'card_id': 'dealdesk-screening-example', 'version': '1.0.0', 'status': 'active', 'signed_by': 'Jiahui Miao'}]
+invoke after revocation refused: card dealdesk-screening-example is revoked: only an active, signed-off card may be invoked (K3)
+cards in use after revocation: []
+audit entries written: 5

@@ -1,0 +1,63 @@
+{
+  "applicability": {
+    "applies_to": [
+      "first-pass screening of small residential listings with a stated price and stated rent",
+      "deciding whether a listing is worth a human reviewer's time"
+    ],
+    "does_not_apply_to": [
+      "valuation, offers or pricing decisions",
+      "commercial, land or new-construction listings",
+      "any listing whose price or rent is missing or unverified"
+    ]
+  },
+  "card_id": "dealdesk-screening-example",
+  "note": "Synthetic demonstration card. The thresholds below are round, illustrative numbers chosen for this example; they are not operating criteria, and no real property, client or transaction stands behind them.",
+  "outward_actions": [
+    {
+      "description": "Send the screening summary to the human reviewer.",
+      "id": "send-screening-summary",
+      "kind": "send",
+      "send_gate": {
+        "gate": "send_gate",
+        "holds_sending_rights": false,
+        "required": true
+      }
+    }
+  ],
+  "rules": [
+    {
+      "evidence_pointer": "demo-synthetic-screening-001#segment-01",
+      "id": "R1",
+      "outcome": "hold: incomplete listing",
+      "statement": "If price, rent or unit count is missing, stop and ask for the missing fields instead of estimating them."
+    },
+    {
+      "evidence_pointer": "demo-synthetic-screening-001#segment-02",
+      "id": "R2",
+      "outcome": "flag: low yield, reviewer decides",
+      "outward_action": "send-screening-summary",
+      "statement": "If stated annual rent is under an illustrative 6 percent of the stated price, flag the listing as low-yield for the reviewer rather than discarding it silently."
+    },
+    {
+      "heuristic": true,
+      "id": "R3",
+      "outcome": "note: photos look staged",
+      "outward_action": "send-screening-summary",
+      "statement": "Listings whose photos look staged or recycled tend to waste a review cycle."
+    },
+    {
+      "evidence_pointer": "demo-synthetic-screening-001#segment-04",
+      "id": "R4",
+      "outcome": "hold: rent unverified",
+      "statement": "If stated rent implies a yield far above comparable listings in the same batch, treat the rent as unverified until a lease or rent roll confirms it."
+    }
+  ],
+  "source": {
+    "demonstrator": "synthetic-expert-01",
+    "record_id": "demo-synthetic-screening-001",
+    "text_hash": "79caeca3df2df2e00545bce7ee05816be3fa5a79dfb86dd6dfba746f0472e235"
+  },
+  "synthetic": true,
+  "title": "Property deal screening, first pass (synthetic example)",
+  "version": "1.0.0"
+}
